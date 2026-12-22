@@ -57,16 +57,14 @@ for (const type of ["error", "load"]) document.addEventListener(type, e => { if 
 
   <section class="belief" id="philosophy" aria-label="Our philosophy">
     <div class="belief-in">
-      <div class="ph belief-pic" data-file="doctor-hands.jpg" data-file-tall="doctor-hands-mobile.jpg">
-        <picture>
-          <source media="(max-aspect-ratio: 4/5)" srcset="images/doctor-hands-mobile.jpg" width="1080" height="1920">
-          <img src="images/doctor-hands.jpg" width="2400" height="1350" loading="lazy" alt="A surgeon's hands marking a patient's eyelid with a pen">
-        </picture>
-      </div>
+      <div class="b-main"><span class="ph" data-file="intro-shoulder.jpg"><img src="images/intro-shoulder.jpg" width="1200" height="1500" loading="lazy" alt="A woman resting her hand on her bare shoulder"></span></div>
       <div class="belief-copy">
         <h2>Good surgery is quiet.</h2>
+<svg class="stroke" viewBox="0 0 180 20" aria-hidden="true"><path d="M2 5C44 17 112 20 178 4"/></svg>
         <p>One surgeon, from first conversation to final check.</p>
       </div>
+      <div class="b-hands"><span class="ph" data-file="doctor-hands.jpg"><img src="images/doctor-hands.jpg" width="1500" height="1000" loading="lazy" alt="A surgeon's hands marking a patient's eyelid with a pen"></span></div>
+      <div class="b-touch"><span class="ph" data-file="intro-touch.jpg"><img src="images/intro-touch.jpg" width="800" height="800" loading="lazy" alt=""></span></div>
     </div>
   </section>
 

@@ -266,7 +266,7 @@ $$("[data-pick]").forEach(a => a.addEventListener("click", () => select(+a.datas
 /* ---------- Dashed marking lines under the titles ---------- */
 {
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.nextElementSibling.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -12%" });
-  $$(".wrap .stroke, .intro .stroke").forEach(s => io.observe(s.previousElementSibling));
+  $$(".wrap .stroke, .intro .stroke, .belief .stroke").forEach(s => io.observe(s.previousElementSibling));
   $$(".seam").forEach(s => { if (still) s.style.setProperty("--drawn", 1); });
 }
 
@@ -280,8 +280,10 @@ if (!still) {
   gsap.to(".shot", { scale: 1.14, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1 } });
   $$(".seam").forEach(s => gsap.fromTo(s, { "--drawn": 0 }, { "--drawn": 1, ease: "none", scrollTrigger: { trigger: s, start: "top 88%", end: "top 38%", scrub: .6 } }));
 
-  // Introduction: the window opens, then the room goes dark for the surgeons
-  gsap.fromTo(".belief-in", { "--open": 0 }, { "--open": 1, ease: "none", scrollTrigger: { trigger: ".belief", start: "top 45%", end: "bottom 135%", scrub: .5 } });
+  // Introduction: each photo drifts at its own pace, then the room goes dark for the surgeons
+  [[".b-main", 0, -5], [".b-hands", 9, -9], [".b-touch", 34, -26]].forEach(([el, from, to]) =>
+    gsap.fromTo(`${el} .ph`, { yPercent: from }, { yPercent: to, ease: "none", scrollTrigger: { trigger: ".belief", start: "top bottom", end: "bottom top", scrub: .8 } }));
+  gsap.fromTo(".belief img", { scale: 1.14 }, { scale: 1, ease: "none", scrollTrigger: { trigger: ".belief", start: "top bottom", end: "bottom top", scrub: .8 } });
   gsap.fromTo(".belief", { opacity: 1 }, { opacity: 0, ease: "none", immediateRender: false, scrollTrigger: { trigger: section, start: "top 82%", end: "top 30%", scrub: true } });
 
   gsap.set([items, shots, stars, ".lights", ".intro", ".picker", bookBtn], { opacity: 0 });

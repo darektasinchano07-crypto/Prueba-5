@@ -102,22 +102,25 @@ h1{margin-top:14px;font-size:clamp(52px,min(7.4vw,14svh),124px);line-height:1;le
 }
 
 /* 3. Introduction */
-/* The photo is the section: a small window on the marked eyelid opens to the full screen */
-.belief{position:relative;height:190lvh}
-.belief-in{position:sticky;top:0;height:100lvh;overflow:hidden;--open:1}
-.belief-pic{position:absolute;inset:0;background:none;clip-path:inset(calc((1 - var(--open))*28%) calc((1 - var(--open))*21%) calc((1 - var(--open))*34%) calc((1 - var(--open))*43%))}
-.belief-pic.missing{background:#2C2620}
-.belief-pic picture{display:block;height:100%;transform:scale(calc(1.16 - var(--open)*.16));transform-origin:61% 46%}
-.belief-in::after{content:"";position:absolute;inset:0;opacity:var(--open);background:linear-gradient(transparent 46%,rgba(18,16,14,.8) 82%,var(--black)),linear-gradient(90deg,rgba(18,16,14,.6),transparent 52%)}
-.belief-copy{opacity:calc((var(--open) - .7)*4);position:absolute;z-index:1;inset:auto 0 0;max-width:1440px;margin:auto;padding:0 var(--gutter) calc(clamp(36px,8svh,80px) + var(--bar) + 100lvh - 100svh)}
-.belief h2{font-size:clamp(32px,3.3vw,50px);line-height:1.1}
-.belief-copy p{margin-top:10px;text-wrap:balance;color:#E2D9CB}
-@media(max-aspect-ratio:4/5){
-  .belief-pic{clip-path:inset(calc((1 - var(--open))*38%) calc((1 - var(--open))*12%) calc((1 - var(--open))*36%) calc((1 - var(--open))*18%))}
-  .belief-pic picture{transform-origin:52% 56%}
-  .belief-pic.missing::before{content:attr(data-file-tall)}
+/* A pale pause between two dark rooms: loose photos, very little text */
+.belief{position:relative;background:var(--ivory);color:var(--black);overflow:clip}
+.belief-in{display:grid;grid-template-columns:repeat(12,1fr);max-width:1600px;margin:auto;padding:0 0 104px}
+.b-main{grid-column:1/11}.b-main .ph{aspect-ratio:4/5}
+.belief-copy{grid-column:1/-1;padding:44px var(--gutter) 56px}
+.b-touch{grid-column:1/5;grid-row:3;align-self:end;margin-bottom:-48px}.b-touch .ph{aspect-ratio:1}
+.b-hands{grid-column:6/-1;grid-row:3}.b-hands .ph{aspect-ratio:4/5}
+.b-hands img{object-position:62% 50%}
+.belief .ph{background:#DDD3C4}.belief .ph.missing::before{color:#5A5046}
+.belief h2{font-size:clamp(30px,2.7vw,42px);line-height:1.12}
+.belief .stroke path{stroke:#94733F}
+.belief-copy p{margin-top:16px;max-width:27ch;color:#5A5046}
+@media(min-width:760px){
+  .belief-in{column-gap:24px;padding:0 0 clamp(24px,3vw,56px)}
+  .b-main{grid-column:1/6;grid-row:1/3}
+  .belief-copy{grid-column:7/12;grid-row:1;align-self:end;padding:clamp(120px,15vw,230px) 0 clamp(48px,6vw,96px)}
+  .b-hands{grid-column:7/-1;grid-row:2}.b-hands .ph{aspect-ratio:3/2}
+  .b-touch{grid-column:4/7;grid-row:3;margin:calc(clamp(60px,8vw,130px)*-1) 0 0;align-self:start;z-index:1}
 }
-@media(prefers-reduced-motion:reduce){.belief{height:100lvh}}
 .journey-pic{border-radius:2px}
 .journey-pic{margin-top:36px;aspect-ratio:16/10}
 
