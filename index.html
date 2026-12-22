@@ -40,6 +40,8 @@ for (const type of ["error", "load"]) document.addEventListener(type, e => { if 
           <source media="(max-aspect-ratio: 4/5)" srcset="images/hero-mobile.jpg" width="1080" height="1920">
           <img src="images/hero-desktop.jpg" width="1920" height="1080" alt="" fetchpriority="high">
         </picture>
+        <svg class="marks wide" viewBox="0 0 2400 1350" aria-hidden="true"><g><mask id="mw1" maskUnits="userSpaceOnUse" x="1300" y="450" width="600" height="600"><path class="draw" pathLength="1" d="M1662 578C1640 640 1580 676 1512 672"/></mask><mask id="mw2" maskUnits="userSpaceOnUse" x="1300" y="450" width="600" height="600"><path class="draw" pathLength="1" d="M1424 872C1476 936 1596 940 1706 772"/></mask><path d="M1662 578C1640 640 1580 676 1512 672" mask="url(#mw1)"/><path d="M1424 872C1476 936 1596 940 1706 772" mask="url(#mw2)"/></g></svg>
+        <svg class="marks tall" viewBox="0 0 1080 1920" aria-hidden="true"><g transform="translate(-887.8 56.2) scale(.784)"><mask id="mt1" maskUnits="userSpaceOnUse" x="1300" y="450" width="600" height="600"><path class="draw" pathLength="1" d="M1662 578C1640 640 1580 676 1512 672"/></mask><mask id="mt2" maskUnits="userSpaceOnUse" x="1300" y="450" width="600" height="600"><path class="draw" pathLength="1" d="M1424 872C1476 936 1596 940 1706 772"/></mask><path d="M1662 578C1640 640 1580 676 1512 672" mask="url(#mt1)"/><path d="M1424 872C1476 936 1596 940 1706 772" mask="url(#mt2)"/></g></svg>
       </div>
     </div>
     <div class="hero-copy">
@@ -56,7 +58,7 @@ for (const type of ["error", "load"]) document.addEventListener(type, e => { if 
   <section class="belief" id="philosophy" aria-label="Our philosophy">
     <div class="belief-in">
     <p>Good surgery is quiet. It begins with listening, moves with restraint, and leaves you looking like yourself. At Maison Noor, one surgeon stays with you from the first conversation to the final check.</p>
-    <span class="ph belief-pic" data-file="doctor-hands.jpg"><img src="images/doctor-hands.jpg" width="1000" height="1250" loading="lazy" alt="A surgeon's gloved hands marking a face"></span>
+    <span class="ph belief-pic" data-file="doctor-hands.jpg"><img src="images/doctor-hands.jpg" width="1000" height="1250" loading="lazy" alt="A surgeon's hands marking a patient's eyelid with a pen"></span>
     </div>
   </section>
 
@@ -166,7 +168,7 @@ for (const type of ["error", "load"]) document.addEventListener(type, e => { if 
           <i class="handle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6 3 12l6 6M15 6l6 6-6 6"/></svg></i>
           <input type="range" id="compare" min="0" max="100" value="50" step="1" aria-label="Compare before and after" aria-valuetext="50% before">
         </div>
-        <figcaption>Sample images. Not real patients or results.</figcaption>
+        <figcaption>Sample images: one photo in two tones. Not real patients or results.</figcaption>
       </figure>
     </div>
   </section>
@@ -272,6 +274,7 @@ for (const type of ["error", "load"]) document.addEventListener(type, e => { if 
     <a class="brand" href="#home">Maison Noor</a>
     <nav aria-label="Footer"><a href="#surgeons">Surgeons</a><a href="#treatments">Treatments</a><a href="#results">Results</a><a href="#journey">Your journey</a><a href="#faq">FAQ</a></nav>
     <p>Concept project by Kairo Labs. Not a real clinic.</p>
+    <p>Photos from Pexels. The people shown are not surgeons or patients of Maison Noor.</p>
     <p class="sample">All surgeons, figures, ratings, prices and images are samples.</p>
   </div>
 </footer>

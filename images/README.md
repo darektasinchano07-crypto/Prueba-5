@@ -1,29 +1,23 @@
-# Photos to add
+# Photos
 
-Real photographs only. Save each file here with this exact name. Until then the page shows a flat box with the file name.
+Stock photos from [Pexels](https://www.pexels.com/license/), cropped and colour graded only. Faces and bodies are not retouched.
+The people shown are not surgeons or patients. For a real clinic, replace every photo with its own, with signed permission.
+To replace one, save the new file with the same name. If a file is missing, the page shows a flat box with its name.
+The dashed lines on the hero are traced over this exact photo: update `.marks` in `index.html` if you change it.
 
-| File | Size (px) | What it shows |
+| File | Source | Used in |
 | --- | --- | --- |
-| `hero-desktop.jpg` | 2400 x 1350 | Hero, wide screens. Face in three-quarter view on the right, cheekbone and jaw visible. Left 45% dark and empty for the text |
-| `hero-mobile.jpg` | 1080 x 1920 | Hero, phones. Same person and light, face in the upper half, lower half dark |
-| `doctor-hands.jpg` | 1200 x 1500 | Introduction. Surgeon's gloved hands marking a face with a surgical pen |
-| `surgeon-1-face-amina-rahvel.jpg` | 1200 x 1500 | Dr. Amina Rahvel. Woman, white coat or dark suit, head and shoulders |
-| `surgeon-2-nose-idris-morvane.jpg` | 1200 x 1500 | Dr. Idris Morvane. Man, same framing and light |
-| `surgeon-3-body-tomas-lindqvar.jpg` | 1200 x 1500 | Dr. Tomas Lindqvar. Man, same framing and light |
-| `surgeon-4-skin-noura-al-seren.jpg` | 1200 x 1500 | Dr. Noura Al Seren. Woman, same framing and light |
-| `treatment-face.jpg` | 960 x 1200 | Close view of a face: cheek, eye and jaw |
-| `treatment-nose.jpg` | 960 x 1200 | Nose in profile |
-| `treatment-body.jpg` | 960 x 1200 | Shoulders and back, or waist, discreet |
-| `treatment-skin.jpg` | 960 x 1200 | Close-up of real, healthy skin |
-| `result-nose-before.jpg` | 1440 x 1200 | Nose in profile, before |
-| `result-nose-after.jpg` | 1440 x 1200 | Nose in profile, after |
-| `result-jawline-before.jpg` | 1440 x 1200 | Jaw and neck in profile, before |
-| `result-jawline-after.jpg` | 1440 x 1200 | Jaw and neck in profile, after |
-| `result-skin-before.jpg` | 1440 x 1200 | Cheek, skin texture, before |
-| `result-skin-after.jpg` | 1440 x 1200 | Cheek, skin texture, after |
-| `consultation.jpg` | 1920 x 840 | Your journey. Surgeon talking with a patient in a consulting room |
-
-- The four surgeon portraits need a plain, very dark background, close to `#12100E`, so they melt into the page.
-- Each before and after pair needs the same person, framing and light.
-- Use only photos with a licence and model release that allow this use.
-- The dashed marking lines of the hero are traced over the real photo once it is here.
+| `hero-desktop.jpg`, `hero-mobile.jpg` | [Pexels 36623220](https://www.pexels.com/photo/36623220/) | Hero. Plain background continued to the left on the wide version |
+| `doctor-hands.jpg` | [Pexels 7585314](https://www.pexels.com/photo/7585314/) | Introduction |
+| `surgeon-1-face-amina-rahvel.jpg` | [Pexels 11287446](https://www.pexels.com/photo/11287446/) | Dr. Amina Rahvel |
+| `surgeon-2-nose-idris-morvane.jpg` | [Pexels 5722163](https://www.pexels.com/photo/5722163/) | Dr. Idris Morvane |
+| `surgeon-3-body-tomas-lindqvar.jpg` | [Pexels 26336879](https://www.pexels.com/photo/26336879/) | Dr. Tomas Lindqvar |
+| `surgeon-4-skin-noura-al-seren.jpg` | [Pexels 38250862](https://www.pexels.com/photo/38250862/) | Dr. Noura Al Seren |
+| `treatment-face.jpg` | [Pexels 7479518](https://www.pexels.com/photo/7479518/) | Face card |
+| `treatment-nose.jpg` | [Pexels 19303043](https://www.pexels.com/photo/19303043/) | Nose card |
+| `treatment-body.jpg` | [Pexels 6567936](https://www.pexels.com/photo/6567936/) | Body card |
+| `treatment-skin.jpg` | [Pexels 7479507](https://www.pexels.com/photo/7479507/) | Skin card |
+| `result-nose-before.jpg`, `result-nose-after.jpg` | [Pexels 6568097](https://www.pexels.com/photo/6568097/) | Slider, one photo in two tones |
+| `result-jawline-before.jpg`, `result-jawline-after.jpg` | [Pexels 14912211](https://www.pexels.com/photo/14912211/) | Slider, one photo in two tones |
+| `result-skin-before.jpg`, `result-skin-after.jpg` | [Pexels 7479551](https://www.pexels.com/photo/7479551/) | Slider, one photo in two tones |
+| `consultation.jpg` | [Pexels 39192382](https://www.pexels.com/photo/39192382/) | Patient journey |
