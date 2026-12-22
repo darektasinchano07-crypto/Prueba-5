@@ -3,17 +3,29 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const hasGsap = typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined";
 const still = !hasGsap || matchMedia("(prefers-reduced-motion: reduce)").matches;
-const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const count = SURGEONS.length;
+
+/* ---------- Photos: a flat box carries the file name until the file exists ---------- */
+function setPhoto(box, src) {
+  box.classList.remove("missing");
+  box.dataset.file = src.split("/").pop();
+  box.firstElementChild.src = src;
+}
+function photo(src, alt) {
+  const box = document.createElement("span"), img = new Image(800, 1000);
+  box.className = "ph"; img.alt = alt; img.loading = "lazy"; img.draggable = false;
+  box.append(img);
+  setPhoto(box, src);
+  return box;
+}
 
 /* ---------- Build from data ---------- */
 const portraits = $(".portraits"), thumbs = $(".thumbs"), section = $(".surgeons");
 SURGEONS.forEach((s, i) => {
   if (i) {
-    const img = new Image(800, 1000);
-    img.alt = `Placeholder studio portrait of ${s.name}`; img.loading = "lazy"; img.src = s.image; img.draggable = false;
-    img.setAttribute("aria-hidden", "true");
-    portraits.append(img);
+    const shot = photo(s.image, `Portrait of ${s.name}`);
+    shot.setAttribute("aria-hidden", "true");
+    portraits.append(shot);
   }
 
   const tab = document.createElement("button");
@@ -21,17 +33,14 @@ SURGEONS.forEach((s, i) => {
   tab.setAttribute("role", "tab");
   tab.setAttribute("aria-controls", "surgeon-panel");
   tab.setAttribute("aria-label", `${s.name}, ${s.area}`);
-  const crop = document.createElement("span"), pic = new Image(800, 1000);
-  pic.alt = ""; pic.loading = "lazy"; pic.src = s.image; pic.draggable = false; pic.style.height = "auto";
-  crop.append(pic);
-  tab.append(crop, s.area);
+  tab.append(photo(s.image, ""), s.area);
   tab.addEventListener("click", () => select(i));
   thumbs.append(tab);
 });
 const star = "M12 2.6l2.75 6.05 6.6.7-4.93 4.45 1.38 6.5L12 16.98 6.2 20.3l1.38-6.5L2.65 9.35l6.6-.7z";
 $(".stars").innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${star}"/><path class="f" d="${star}"/></svg>`.repeat(5);
 
-const shots = $$("img", portraits), tabs = $$("[role=tab]"), lights = $$(".lights i");
+const shots = $$(".ph", portraits), tabs = $$("[role=tab]"), lights = $$(".lights i");
 const items = $$("[data-item]"), fields = $$("[data-f]"), stars = $$(".stars .f"), bookBtn = $("#surgeon-book");
 
 /* ---------- Choose your surgeon ---------- */
@@ -146,9 +155,10 @@ $$("[data-pick]").forEach(a => a.addEventListener("click", () => select(+a.datas
     const name = b.dataset.case;
     $$("[data-case]").forEach(x => x.setAttribute("aria-pressed", x === b));
     const swap = () => {
-      for (const [img, side] of [[before, "before"], [after, "after"]]) {
-        img.src = `images/result-${name}-${side}.webp`;
-        img.alt = `Sample illustration of ${name === "skin" ? "skin" : `a ${name}`}, ${side}`;
+      for (const [box, side] of [[before, "before"], [after, "after"]]) {
+        const img = box.firstElementChild;
+        setPhoto(box, `images/result-${name}-${side}.jpg`);
+        img.alt = `Sample image of ${name === "skin" ? "skin" : `a ${name}`}, ${side}`;
       }
       range.value = 50; set(50);
     };
@@ -156,7 +166,7 @@ $$("[data-pick]").forEach(a => a.addEventListener("click", () => select(+a.datas
     gsap.killTweensOf([before, after]);
     gsap.to([before, after], { opacity: 0, duration: .25, onComplete: () => {
       swap();
-      Promise.all([before, after].map(i => i.decode().catch(() => {}))).then(() => gsap.to([before, after], { opacity: 1, duration: .5, overwrite: true }));
+      Promise.all([before, after].map(b => b.firstElementChild.decode().catch(() => {}))).then(() => gsap.to([before, after], { opacity: 1, duration: .5, overwrite: true }));
     } });
   }));
   if (!still) ScrollTrigger.create({ trigger: box, start: "top 60%", once: true, onEnter: () => {
@@ -170,12 +180,11 @@ $$("[data-pick]").forEach(a => a.addEventListener("click", () => select(+a.datas
 {
   const form = $("#booking"), done = $(".done"), chosen = $(".chosen");
   SURGEONS.forEach(s => {
-    const label = document.createElement("label"), radio = document.createElement("input"), crop = document.createElement("i"), pic = new Image(800, 1000), text = document.createElement("span"), area = document.createElement("small");
+    const label = document.createElement("label"), radio = document.createElement("input"), text = document.createElement("span"), area = document.createElement("small");
     label.className = "option";
     radio.type = "radio"; radio.name = "surgeon"; radio.value = s.id;
-    pic.alt = ""; pic.loading = "lazy"; pic.src = s.image;
-    crop.append(pic); area.textContent = s.area; text.append(s.name, area);
-    label.append(radio, crop, text);
+    area.textContent = s.area; text.append(s.name, area);
+    label.append(radio, photo(s.image, ""), text);
     $(".options").append(label);
   });
   const current = () => SURGEONS.find(s => s.id === form.elements.surgeon.value);
@@ -183,9 +192,9 @@ $$("[data-pick]").forEach(a => a.addEventListener("click", () => select(+a.datas
     const s = current();
     chosen.hidden = !s;
     if (!s) return;
-    $("img", chosen).src = s.image;
+    setPhoto($(".ph", chosen), s.image);
     $("strong", chosen).textContent = s.name;
-    $("span", chosen).textContent = s.specialty;
+    $("p span", chosen).textContent = s.specialty;
   };
   form.addEventListener("change", show);
   bookBtn.addEventListener("click", () => {
@@ -254,25 +263,22 @@ $$("[data-pick]").forEach(a => a.addEventListener("click", () => select(+a.datas
   io.observe($("#hero-book")); io.observe($(".form-side"));
 }
 
+/* ---------- Dashed marking lines under the titles ---------- */
+{
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.nextElementSibling.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -12%" });
+  $$(".wrap .stroke, .intro .stroke").forEach(s => io.observe(s.previousElementSibling));
+  $$(".seam").forEach(s => { if (still) s.style.setProperty("--drawn", 1); });
+}
+
 /* ---------- Scroll and light ---------- */
 paint();
 if (!still) {
   gsap.registerPlugin(ScrollTrigger);
 
-  // Hero: four renders of the same dunes, each with the light a little further on
-  const bg = $(".hero-bg"), light = { f: 0 };
-  const frames = [$("img", bg), ...[2, 3, 4].map(n => {
-    const img = new Image(1440, 900); img.alt = ""; img.src = `images/hero-light-${n}.webp`;
-    bg.append(img); return img;
-  })];
-  const drift = gsap.to(light, { f: 3, duration: 26, ease: "sine.inOut", repeat: -1, yoyo: true, paused: true, onUpdate: () => {
-    frames.forEach((m, k) => { if (k) m.style.opacity = clamp(light.f - k + 1); });
-  } });
-  Promise.all(frames.map(i => i.decode().catch(() => {}))).then(() => {
-    ScrollTrigger.create({ trigger: ".hero", start: "top bottom", end: "bottom top", onToggle: s => drift.paused(!s.isActive), onRefresh: s => drift.paused(!s.isActive) });
-  });
+  // Hero: the photo moves closer, very slowly
   gsap.from(".hero-copy > *", { y: 22, opacity: 0, duration: 1.3, stagger: .14, ease: "power3.out" });
-  gsap.to(bg, { yPercent: 10, opacity: .15, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+  gsap.to(".shot", { scale: 1.14, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1 } });
+  $$(".seam").forEach(s => gsap.fromTo(s, { "--drawn": 0 }, { "--drawn": 1, ease: "none", scrollTrigger: { trigger: s, start: "top 88%", end: "top 38%", scrub: .6 } }));
 
   // Introduction: the words light up, then the room goes dark for the surgeons
   const p = $(".belief p");
@@ -284,7 +290,7 @@ if (!still) {
   ScrollTrigger.create({ trigger: section, start: "top 40%", onEnter: wake });
 
   // Everything after the surgeons stays calm: one soft rise per block
-  $$(".wrap > h2, .wrap > .lead, .card, .split > *, .journey li, .foot .wrap").forEach(el => {
+  $$(".wrap > h2, .wrap > .lead, .card, .split > *, .belief-pic, .journey-pic, .journey li, .foot .wrap").forEach(el => {
     gsap.from(el, { opacity: 0, y: 22, duration: 1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 90%", once: true } });
   });
   gsap.fromTo(".journey ol", { "--done": 0 }, { "--done": 1, ease: "none", scrollTrigger: { trigger: ".journey ol", start: "top 78%", end: "bottom 55%", scrub: .5 } });

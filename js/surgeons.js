@@ -1,10 +1,10 @@
-/* Fictional profiles. Edit the text here; portraits live in /images. */
+/* Fictional profiles. Edit the text here; photos live in /images. */
 const SURGEONS = [
   {
     id: "rahvel",
     name: "Dr. Amina Rahvel",
     area: "Face",
-    image: "images/surgeon-1-face-amina-rahvel.webp",
+    image: "images/surgeon-1-face-amina-rahvel.jpg",
     specialty: "Facelift, neck and eyelid surgery",
     experience: "18 years",
     training: "Plastic surgery residency in Beirut, facial fellowship in Paris",
@@ -16,7 +16,7 @@ const SURGEONS = [
     id: "morvane",
     name: "Dr. Idris Morvane",
     area: "Nose",
-    image: "images/surgeon-2-nose-idris-morvane.webp",
+    image: "images/surgeon-2-nose-idris-morvane.jpg",
     specialty: "Primary and revision rhinoplasty",
     experience: "15 years",
     training: "Head and neck residency in Casablanca, rhinoplasty fellowship in Istanbul",
@@ -28,7 +28,7 @@ const SURGEONS = [
     id: "lindqvar",
     name: "Dr. Tomas Lindqvar",
     area: "Body",
-    image: "images/surgeon-3-body-tomas-lindqvar.webp",
+    image: "images/surgeon-3-body-tomas-lindqvar.jpg",
     specialty: "Body contouring and abdominoplasty",
     experience: "21 years",
     training: "Plastic surgery residency in Stockholm, body contouring fellowship in Milan",
@@ -40,7 +40,7 @@ const SURGEONS = [
     id: "alseren",
     name: "Dr. Noura Al Seren",
     area: "Skin",
-    image: "images/surgeon-4-skin-noura-al-seren.webp",
+    image: "images/surgeon-4-skin-noura-al-seren.jpg",
     specialty: "Skin surgery, scar revision and laser",
     experience: "12 years",
     training: "Dermatologic surgery residency in Abu Dhabi, laser fellowship in London",

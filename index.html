@@ -2,16 +2,20 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Maison Noor</title>
-<meta name="claude:search" content="Concept one-page site for Maison Noor, a fictional aesthetic surgery clinic in Dubai, by Kairo Labs. Warm black with ivory and champagne. Opens on slowly lit dunes, then a character-select style surgeon picker with sample profiles, treatments, a before and after slider, the patient journey, safety questions and a demonstration booking form that sends nothing.">
+<title>Maison Noor | Plastic Surgery &amp; Aesthetics, Dubai</title>
+<meta name="claude:search" content="Concept one-page site for Maison Noor, a fictional aesthetic surgery clinic in Dubai, by Kairo Labs. Warm black with ivory and champagne. Opens on a full-screen hero photo, then a character-select style surgeon picker with sample profiles, treatments, a before and after slider, the patient journey, safety questions and a demonstration booking form that sends nothing.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Maison Noor, a fictional aesthetic surgery clinic in Dubai. Concept project by Kairo Labs.">
+<meta name="description" content="Maison Noor, a fictional plastic surgery and aesthetics clinic in Dubai. Concept project by Kairo Labs.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#12100E">
 <link rel="preload" href="fonts/gilda-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="images/hero-light-1.webp" as="image" fetchpriority="high">
+<link rel="preload" href="images/hero-desktop.jpg" as="image" media="(min-aspect-ratio: 4/5)" fetchpriority="high">
+<link rel="preload" href="images/hero-mobile.jpg" as="image" media="(max-aspect-ratio: 4/5)" fetchpriority="high">
 <link rel="stylesheet" href="css/style.css">
-<script>document.documentElement.classList.add("js")</script>
+<script>document.documentElement.classList.add("js");
+// A photo that is not in /images yet shows a flat box with its file name. Add the file and the box goes.
+for (const type of ["error", "load"]) document.addEventListener(type, e => { if (e.target.tagName === "IMG") e.target.closest(".ph")?.classList.toggle("missing", type === "error"); }, true);
+</script>
 </head>
 <body>
 <a class="skip" href="#surgeons">Skip to surgeons</a>
@@ -31,11 +35,17 @@
 <main>
   <section class="hero" id="home" aria-labelledby="hero-title">
     <div class="hero-bg" aria-hidden="true">
-      <img src="images/hero-light-1.webp" width="1440" height="900" alt="" fetchpriority="high">
+      <div class="shot ph" data-file="hero-desktop.jpg" data-file-tall="hero-mobile.jpg">
+        <picture>
+          <source media="(max-aspect-ratio: 4/5)" srcset="images/hero-mobile.jpg" width="1080" height="1920">
+          <img src="images/hero-desktop.jpg" width="1920" height="1080" alt="" fetchpriority="high">
+        </picture>
+      </div>
     </div>
     <div class="hero-copy">
+      <p class="field-of">Plastic Surgery &amp; Aesthetics · Dubai</p>
       <h1 id="hero-title">The art of precision.</h1>
-      <p>Aesthetic surgery in Dubai, led by four specialists.</p>
+      <p class="hero-line">Facial, nose, body and skin procedures, led by specialist surgeons.</p>
       <div class="hero-actions" id="hero-book">
         <a class="btn" href="#book">Book a consultation</a>
         <a class="btn ghost" href="#surgeons">Meet the surgeons</a>
@@ -44,7 +54,10 @@
   </section>
 
   <section class="belief" id="philosophy" aria-label="Our philosophy">
+    <div class="belief-in">
     <p>Good surgery is quiet. It begins with listening, moves with restraint, and leaves you looking like yourself. At Maison Noor, one surgeon stays with you from the first conversation to the final check.</p>
+    <span class="ph belief-pic" data-file="doctor-hands.jpg"><img src="images/doctor-hands.jpg" width="1000" height="1250" loading="lazy" alt="A surgeon's gloved hands marking a face"></span>
+    </div>
   </section>
 
   <section class="surgeons" id="surgeons" aria-labelledby="surgeons-title">
@@ -52,11 +65,12 @@
     <div class="stage">
       <div class="intro">
         <h2 id="surgeons-title">Choose your surgeon</h2>
+<svg class="stroke" viewBox="0 0 180 20" aria-hidden="true"><path d="M2 5C44 17 112 20 178 4"/></svg>
         <p class="sample">Fictional surgeons. All profiles and figures are samples.</p>
       </div>
 
       <div class="portraits">
-        <img class="on" src="images/surgeon-1-face-amina-rahvel.webp" width="800" height="1000" loading="lazy" alt="Placeholder studio portrait of Dr. Amina Rahvel" draggable="false">
+        <span class="ph on" data-file="surgeon-1-face-amina-rahvel.jpg"><img src="images/surgeon-1-face-amina-rahvel.jpg" width="800" height="1000" loading="lazy" alt="Portrait of Dr. Amina Rahvel" draggable="false"></span>
       </div>
 
       <div class="picker">
@@ -91,10 +105,11 @@
   <section class="treatments" id="treatments" aria-labelledby="treatments-title">
     <div class="wrap">
       <h2 id="treatments-title">Treatments</h2>
+<svg class="stroke" viewBox="0 0 180 20" aria-hidden="true"><path d="M2 5C44 17 112 20 178 4"/></svg>
       <p class="lead">Four fields, each led by one surgeon.</p>
       <div class="cards">
       <a class="card" href="#surgeons" data-pick="0">
-        <span class="card-pic"><img src="images/treatment-face.webp" width="640" height="800" loading="lazy" alt=""></span>
+        <span class="card-pic ph" data-file="treatment-face.jpg"><img src="images/treatment-face.jpg" width="640" height="800" loading="lazy" alt=""></span>
         <span class="card-text">
           <strong>Face</strong>
           <span>Facelift, neck lift, eyelid surgery</span>
@@ -102,7 +117,7 @@
         </span>
       </a>
       <a class="card" href="#surgeons" data-pick="1">
-        <span class="card-pic"><img src="images/treatment-nose.webp" width="640" height="800" loading="lazy" alt=""></span>
+        <span class="card-pic ph" data-file="treatment-nose.jpg"><img src="images/treatment-nose.jpg" width="640" height="800" loading="lazy" alt=""></span>
         <span class="card-text">
           <strong>Nose</strong>
           <span>Primary, revision and functional rhinoplasty</span>
@@ -110,7 +125,7 @@
         </span>
       </a>
       <a class="card" href="#surgeons" data-pick="2">
-        <span class="card-pic"><img src="images/treatment-body.webp" width="640" height="800" loading="lazy" alt=""></span>
+        <span class="card-pic ph" data-file="treatment-body.jpg"><img src="images/treatment-body.jpg" width="640" height="800" loading="lazy" alt=""></span>
         <span class="card-text">
           <strong>Body</strong>
           <span>Body contouring, abdominoplasty, liposuction</span>
@@ -118,7 +133,7 @@
         </span>
       </a>
       <a class="card" href="#surgeons" data-pick="3">
-        <span class="card-pic"><img src="images/treatment-skin.webp" width="640" height="800" loading="lazy" alt=""></span>
+        <span class="card-pic ph" data-file="treatment-skin.jpg"><img src="images/treatment-skin.jpg" width="640" height="800" loading="lazy" alt=""></span>
         <span class="card-text">
           <strong>Skin</strong>
           <span>Scar revision, laser, skin surgery</span>
@@ -129,10 +144,13 @@
     </div>
   </section>
 
+  <svg class="seam" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C240 96 480 104 760 62S1240 10 1440 52"/></svg>
+
   <section class="results" id="results" aria-labelledby="results-title">
     <div class="wrap split">
       <div>
         <h2 id="results-title">Results</h2>
+<svg class="stroke" viewBox="0 0 180 20" aria-hidden="true"><path d="M2 5C44 17 112 20 178 4"/></svg>
         <p class="lead">Drag to compare. The best changes are the ones only you can name.</p>
         <div class="cases" role="group" aria-label="Choose a sample">
           <button type="button" aria-pressed="true" data-case="nose">Nose</button>
@@ -142,20 +160,24 @@
       </div>
       <figure>
         <div class="compare">
-          <img class="after" src="images/result-nose-after.webp" width="960" height="800" loading="lazy" alt="Sample illustration of a nose, after">
-          <img class="before" src="images/result-nose-before.webp" width="960" height="800" loading="lazy" alt="Sample illustration of a nose, before">
+          <span class="ph after" data-file="result-nose-after.jpg"><img src="images/result-nose-after.jpg" width="960" height="800" loading="lazy" alt="Sample image of a nose, after"></span>
+          <span class="ph before" data-file="result-nose-before.jpg"><img src="images/result-nose-before.jpg" width="960" height="800" loading="lazy" alt="Sample image of a nose, before"></span>
           <span class="tag" aria-hidden="true">Before</span><span class="tag right" aria-hidden="true">After</span>
           <i class="handle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6 3 12l6 6M15 6l6 6-6 6"/></svg></i>
           <input type="range" id="compare" min="0" max="100" value="50" step="1" aria-label="Compare before and after" aria-valuetext="50% before">
         </div>
-        <figcaption>Sample images. 3D illustrations, not real patients or results.</figcaption>
+        <figcaption>Sample images. Not real patients or results.</figcaption>
       </figure>
     </div>
   </section>
 
+  <svg class="seam" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 84C200 40 420 12 700 40S1180 112 1440 66"/></svg>
+
   <section class="journey" id="journey" aria-labelledby="journey-title">
     <div class="wrap">
       <h2 id="journey-title">Your journey</h2>
+<svg class="stroke" viewBox="0 0 180 20" aria-hidden="true"><path d="M2 5C44 17 112 20 178 4"/></svg>
+      <span class="ph journey-pic" data-file="consultation.jpg"><img src="images/consultation.jpg" width="1600" height="700" loading="lazy" alt="A surgeon talking with a patient"></span>
       <ol>
       <li><h3>Consultation</h3><p>You meet your surgeon, not a salesperson. We listen, examine and answer.</p></li>
       <li><h3>Plan</h3><p>You receive a written plan with options, risks, recovery and cost. Take it home.</p></li>
@@ -165,10 +187,13 @@
     </div>
   </section>
 
+  <svg class="seam" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22C300 12 420 96 720 96S1150 20 1440 34"/></svg>
+
   <section class="faq" id="faq" aria-labelledby="faq-title">
     <div class="wrap split">
       <div>
         <h2 id="faq-title">Safety &amp; FAQ</h2>
+<svg class="stroke" viewBox="0 0 180 20" aria-hidden="true"><path d="M2 5C44 17 112 20 178 4"/></svg>
         <p class="lead">You should know the risks as well as you know the benefits.</p>
         <p class="sample">General information for a concept site. It is not medical advice.</p>
       </div>
@@ -205,13 +230,16 @@
     </div>
   </section>
 
+  <svg class="seam" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70C260 110 520 90 760 52S1220 6 1440 40"/></svg>
+
   <section class="book" id="book" aria-labelledby="book-title">
     <div class="wrap split">
       <div>
         <h2 id="book-title">Book a consultation</h2>
+<svg class="stroke" viewBox="0 0 180 20" aria-hidden="true"><path d="M2 5C44 17 112 20 178 4"/></svg>
         <p class="lead">Tell us who you would like to meet.</p>
         <p class="sample">This is a demonstration form. Nothing you type is sent or stored.</p>
-        <div class="chosen" hidden><img src="images/surgeon-1-face-amina-rahvel.webp" width="800" height="1000" loading="lazy" alt=""><p><strong></strong><span></span></p></div>
+        <div class="chosen" hidden><span class="ph" data-file="surgeon-1-face-amina-rahvel.jpg"><img src="images/surgeon-1-face-amina-rahvel.jpg" width="800" height="1000" loading="lazy" alt=""></span><p><strong></strong><span></span></p></div>
       </div>
       <div class="form-side">
         <form id="booking" novalidate>
