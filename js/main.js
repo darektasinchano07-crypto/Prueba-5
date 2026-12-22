@@ -224,7 +224,7 @@ $$("[data-pick]").forEach(a => a.addEventListener("click", () => select(+a.datas
     form.hidden = true; done.hidden = false;
     if (!still) { ScrollTrigger.refresh(); gsap.from(done.children, { opacity: 0, y: 14, duration: .7, stagger: .1, ease: "power3.out" }); }
     done.focus({ preventScroll: true });
-    done.scrollIntoView({ block: "center" });
+    done.scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" });
   });
   function restart() {
     form.reset(); show();
@@ -234,6 +234,20 @@ $$("[data-pick]").forEach(a => a.addEventListener("click", () => select(+a.datas
   }
   $("#again").addEventListener("click", () => { restart(); name.focus(); });
 }
+
+/* ---------- Links inside the page ----------
+   Smooth scrolling is asked for per click. Setting it in CSS makes ScrollTrigger measure wrong after a resize. */
+document.addEventListener("click", e => {
+  const link = e.target.closest?.('a[href^="#"]');
+  if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  const target = document.getElementById(link.hash.slice(1));
+  if (!target) return;
+  e.preventDefault();
+  try { history.pushState(null, "", link.hash); } catch {}
+  if (!target.hasAttribute("tabindex")) target.tabIndex = -1;
+  target.focus({ preventScroll: true });
+  target.scrollIntoView({ behavior: still ? "auto" : "smooth" });
+});
 
 /* ---------- Header, menu and mobile booking bar ---------- */
 {
@@ -280,19 +294,26 @@ if (!still) {
   gsap.to(".shot", { scale: 1.14, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1 } });
   $$(".seam").forEach(s => gsap.fromTo(s, { "--drawn": 0 }, { "--drawn": 1, ease: "none", scrollTrigger: { trigger: s, start: "top 88%", end: "top 38%", scrub: .6 } }));
 
-  // Introduction: each photo drifts at its own pace, then the room goes dark for the surgeons
+  // Introduction: each photo drifts at its own pace, no fade, so they can never stay hidden
   [[".b-main", 0, -5], [".b-hands", 9, -9], [".b-touch", 34, -26]].forEach(([el, from, to]) =>
     gsap.fromTo(`${el} .ph`, { yPercent: from }, { yPercent: to, ease: "none", scrollTrigger: { trigger: ".belief", start: "top bottom", end: "bottom top", scrub: .8 } }));
   gsap.fromTo(".belief img", { scale: 1.14 }, { scale: 1, ease: "none", scrollTrigger: { trigger: ".belief", start: "top bottom", end: "bottom top", scrub: .8 } });
-  gsap.fromTo(".belief", { opacity: 1 }, { opacity: 0, ease: "none", immediateRender: false, scrollTrigger: { trigger: section, start: "top 82%", end: "top 30%", scrub: true } });
 
   gsap.set([items, shots, stars, ".lights", ".intro", ".picker", bookBtn], { opacity: 0 });
-  ScrollTrigger.create({ trigger: section, start: "top 40%", onEnter: wake });
+  // Reveals ask the browser what is on screen, so they do not depend on measured positions
+  const onView = (els, margin, fn) => {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting && e.boundingClientRect.top > 0) return;
+      io.unobserve(e.target); fn(e.target);
+    }), { rootMargin: margin });
+    els.forEach(el => io.observe(el));
+  };
+  onView([section], "0px 0px -60%", wake);
 
   // Everything after the surgeons stays calm: one soft rise per block
-  $$(".wrap > h2, .wrap > .lead, .card, .split > *, .journey-pic, .journey li, .foot .wrap").forEach(el => {
-    gsap.from(el, { opacity: 0, y: 22, duration: 1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 90%", once: true } });
-  });
+  const calm = $$(".wrap > h2, .wrap > .lead, .card, .split > *, .journey-pic, .journey li, .foot .wrap");
+  gsap.set(calm, { opacity: 0, y: 22 });
+  onView(calm, "0px 0px -6%", el => gsap.to(el, { opacity: 1, y: 0, duration: 1, ease: "power3.out", clearProps: "transform,opacity" }));
   gsap.fromTo(".journey ol", { "--done": 0 }, { "--done": 1, ease: "none", scrollTrigger: { trigger: ".journey ol", start: "top 78%", end: "bottom 55%", scrub: .5 } });
 
   $$("details").forEach(d => d.addEventListener("toggle", () => setTimeout(() => ScrollTrigger.refresh(), 450)));
