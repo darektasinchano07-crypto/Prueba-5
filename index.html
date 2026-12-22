@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Los cuatro cirujanos</title>
+  <link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="cirujanos.css">
+  <script src="cirujanos.js" defer></script>
+</head>
+<body>
+  <main>
+    <!-- Nombres y tratamientos provisionales: confirmar antes de publicar.
+         Los retratos van en img/rostro.jpg, nariz.jpg, cuerpo.jpg y piel.jpg (4:5). -->
+    <section class="surgeons" aria-labelledby="cirujanos">
+      <h2 id="cirujanos">Cuatro cirujanos, uno para cada zona</h2>
+      <ul class="lineup" role="list">
+        <li class="surgeon is-open">
+          <div class="portrait">
+            <svg class="stand-in" viewBox="0 0 400 500" aria-hidden="true">
+              <path class="hair" d="M200 92c-52 0-80 38-78 92 1 30 10 50 20 62h116c10-12 19-32 20-62 2-54-26-92-78-92Z"/><ellipse class="hair" cx="200" cy="268" rx="46" ry="26"/>
+              <path class="skin" d="M168 270h64v80l-32 34-32-34Z"/>
+              <path class="coat" d="M44 500c4-86 24-122 78-140l46-18h64l46 18c54 18 74 54 78 140Z"/>
+              <path class="top" d="M166 340l34 92 34-92-34 24Z"/>
+              <path class="seam" d="M166 338l-26 30 60 92 60-92-26-30M200 460v40"/>
+              <ellipse class="skin" cx="200" cy="204" rx="65" ry="82"/>
+              <path class="hair" d="M134 196c2-58 28-86 66-86s64 28 66 86c-10-34-32-56-66-64-34 8-56 30-66 64Z"/>
+            </svg>
+            <img src="img/rostro.jpg" alt="Retrato de la cirujana de rostro" width="800" height="1000" onerror="this.remove()">
+          </div>
+          <h3>Rostro</h3>
+          <div class="detail" id="detalle-rostro">
+            <p class="name">Nombre por confirmar</p>
+            <p>Cirujana de rostro</p>
+            <p>Lifting facial, cuello y párpados.</p>
+          </div>
+        </li>
+        <li class="surgeon">
+          <div class="portrait">
+            <svg class="stand-in" viewBox="0 0 400 500" aria-hidden="true">
+              <path class="hair" d="M134 190c-6-60 20-88 66-88s72 28 66 88Z"/>
+              <path class="skin" d="M168 270h64v80l-32 34-32-34Z"/>
+              <path class="coat" d="M44 500c4-86 24-122 78-140l46-18h64l46 18c54 18 74 54 78 140Z"/>
+              <path class="top" d="M166 340l34 92 34-92-34 24Z"/>
+              <path class="seam" d="M166 338l-26 30 60 92 60-92-26-30M200 460v40"/>
+              <ellipse class="skin" cx="200" cy="204" rx="65" ry="82"/>
+              <path class="hair" d="M132 186c-6-56 22-88 68-88s74 32 68 88l-8-4c-2-24-10-38-20-44-26 6-54 6-80 0-10 6-18 20-20 44Z"/><path class="hair" d="M136 208c4 54 28 88 64 88s60-34 64-88c-8 26-22 38-38 40-16-6-36-6-52 0-16-2-30-14-38-40Z"/>
+            </svg>
+            <img src="img/nariz.jpg" alt="Retrato del cirujano de nariz" width="800" height="1000" onerror="this.remove()">
+          </div>
+          <h3>Nariz</h3>
+          <div class="detail" id="detalle-nariz">
+            <p class="name">Nombre por confirmar</p>
+            <p>Cirujano de nariz</p>
+            <p>Rinoplastia, tabique y revisión de operaciones anteriores.</p>
+          </div>
+        </li>
+        <li class="surgeon">
+          <div class="portrait">
+            <svg class="stand-in" viewBox="0 0 400 500" aria-hidden="true">
+              <path class="hair" d="M134 190c-6-60 20-88 66-88s72 28 66 88Z"/>
+              <path class="skin" d="M168 270h64v80l-32 34-32-34Z"/>
+              <path class="coat" d="M22 500c4-92 26-128 86-146l58-18h68l58 18c60 18 82 54 86 146Z"/>
+              <path class="top" d="M166 340l34 92 34-92-34 24Z"/>
+              <path class="seam" d="M166 338l-26 30 60 92 60-92-26-30M200 460v40"/>
+              <ellipse class="skin" cx="200" cy="204" rx="65" ry="82"/>
+              <path class="hair" d="M132 184c-8-58 20-92 70-92 48 0 74 34 66 92l-7-2c-2-20-8-34-18-42-30 2-62-2-84-10-12 12-18 30-20 52Z"/>
+            </svg>
+            <img src="img/cuerpo.jpg" alt="Retrato del cirujano corporal" width="800" height="1000" onerror="this.remove()">
+          </div>
+          <h3>Cuerpo</h3>
+          <div class="detail" id="detalle-cuerpo">
+            <p class="name">Nombre por confirmar</p>
+            <p>Cirujano corporal</p>
+            <p>Abdomen, liposucción y contorno corporal.</p>
+          </div>
+        </li>
+        <li class="surgeon">
+          <div class="portrait">
+            <svg class="stand-in" viewBox="0 0 400 500" aria-hidden="true">
+              <path class="hair" d="M200 90c-56 0-84 38-84 96v128c22 12 146 12 168 0V186c0-58-28-96-84-96Z"/>
+              <path class="skin" d="M168 270h64v80l-32 34-32-34Z"/>
+              <path class="coat" d="M44 500c4-86 24-122 78-140l46-18h64l46 18c54 18 74 54 78 140Z"/>
+              <path class="top" d="M166 340l34 92 34-92-34 24Z"/>
+              <path class="seam" d="M166 338l-26 30 60 92 60-92-26-30M200 460v40"/>
+              <ellipse class="skin" cx="200" cy="204" rx="65" ry="82"/>
+              <path class="hair" d="M130 214c-4-66 22-104 70-104s74 38 70 104c-8-40-26-66-58-82-36 14-70 40-82 82Z"/>
+            </svg>
+            <img src="img/piel.jpg" alt="Retrato de la cirujana de piel" width="800" height="1000" onerror="this.remove()">
+          </div>
+          <h3>Piel</h3>
+          <div class="detail" id="detalle-piel">
+            <p class="name">Nombre por confirmar</p>
+            <p>Cirujana de piel</p>
+            <p>Cicatrices, lunares y calidad de la piel.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
