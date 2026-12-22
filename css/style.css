@@ -102,12 +102,24 @@ h1{margin-top:14px;font-size:clamp(52px,min(7.4vw,14svh),124px);line-height:1;le
 }
 
 /* 3. Introduction */
-.belief{position:relative;padding:18svh var(--gutter) 24svh;background:radial-gradient(80% 46% at 50% 48%,rgba(200,169,126,.2),transparent)}
-.belief-in{display:grid;gap:44px;max-width:1296px;margin:auto}
-.belief-pic,.journey-pic{border-radius:2px}
-.belief-pic{aspect-ratio:4/5}
+/* The photo is the section: a small window on the marked eyelid opens to the full screen */
+.belief{position:relative;height:190lvh}
+.belief-in{position:sticky;top:0;height:100lvh;overflow:hidden;--open:1}
+.belief-pic{position:absolute;inset:0;background:none;clip-path:inset(calc((1 - var(--open))*28%) calc((1 - var(--open))*21%) calc((1 - var(--open))*34%) calc((1 - var(--open))*43%))}
+.belief-pic.missing{background:#2C2620}
+.belief-pic picture{display:block;height:100%;transform:scale(calc(1.16 - var(--open)*.16));transform-origin:61% 46%}
+.belief-in::after{content:"";position:absolute;inset:0;opacity:var(--open);background:linear-gradient(transparent 46%,rgba(18,16,14,.8) 82%,var(--black)),linear-gradient(90deg,rgba(18,16,14,.6),transparent 52%)}
+.belief-copy{opacity:calc((var(--open) - .7)*4);position:absolute;z-index:1;inset:auto 0 0;max-width:1440px;margin:auto;padding:0 var(--gutter) calc(clamp(36px,8svh,80px) + var(--bar) + 100lvh - 100svh)}
+.belief h2{font-size:clamp(32px,3.3vw,50px);line-height:1.1}
+.belief-copy p{margin-top:10px;text-wrap:balance;color:#E2D9CB}
+@media(max-aspect-ratio:4/5){
+  .belief-pic{clip-path:inset(calc((1 - var(--open))*38%) calc((1 - var(--open))*12%) calc((1 - var(--open))*36%) calc((1 - var(--open))*18%))}
+  .belief-pic picture{transform-origin:52% 56%}
+  .belief-pic.missing::before{content:attr(data-file-tall)}
+}
+@media(prefers-reduced-motion:reduce){.belief{height:100lvh}}
+.journey-pic{border-radius:2px}
 .journey-pic{margin-top:36px;aspect-ratio:16/10}
-.belief p{font:400 clamp(27px,7.2vw,46px)/1.32 var(--serif);text-wrap:pretty}
 
 /* 4. Choose your surgeon */
 .surgeons{position:relative;z-index:1;padding:92px 0 88px;overflow:clip}
@@ -299,7 +311,6 @@ form .btn{width:100%;margin-top:8px}
   ol::before,ol::after{--dash:90deg}
   ol::after{clip-path:inset(0 calc(100% - var(--done,1)*100%) 0 0)}
   .intro .stroke{margin-inline:0}
-  .belief-in{grid-template-columns:7fr 4fr;gap:clamp(48px,8vw,128px);align-items:center}
   .journey-pic{aspect-ratio:16/7;margin-top:48px}
   li{padding:36px 0 0}
   li::before{top:0}

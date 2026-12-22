@@ -8,7 +8,7 @@ The dashed lines on the hero are traced over this exact photo: update `.marks` i
 | File | Source | Used in |
 | --- | --- | --- |
 | `hero-desktop.jpg`, `hero-mobile.jpg` | [Pexels 36623220](https://www.pexels.com/photo/36623220/) | Hero. Plain background continued to the left on the wide version |
-| `doctor-hands.jpg` | [Pexels 7585314](https://www.pexels.com/photo/7585314/) | Introduction |
+| `doctor-hands.jpg`, `doctor-hands-mobile.jpg` | [Pexels 7585314](https://www.pexels.com/photo/7585314/) | Introduction |
 | `surgeon-1-face-amina-rahvel.jpg` | [Pexels 11287446](https://www.pexels.com/photo/11287446/) | Dr. Amina Rahvel |
 | `surgeon-2-nose-idris-morvane.jpg` | [Pexels 5722163](https://www.pexels.com/photo/5722163/) | Dr. Idris Morvane |
 | `surgeon-3-body-tomas-lindqvar.jpg` | [Pexels 26336879](https://www.pexels.com/photo/26336879/) | Dr. Tomas Lindqvar |

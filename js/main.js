@@ -280,17 +280,15 @@ if (!still) {
   gsap.to(".shot", { scale: 1.14, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1 } });
   $$(".seam").forEach(s => gsap.fromTo(s, { "--drawn": 0 }, { "--drawn": 1, ease: "none", scrollTrigger: { trigger: s, start: "top 88%", end: "top 38%", scrub: .6 } }));
 
-  // Introduction: the words light up, then the room goes dark for the surgeons
-  const p = $(".belief p");
-  p.innerHTML = p.textContent.trim().split(/\s+/).map(w => `<span>${w}</span>`).join(" ");
-  gsap.fromTo(p.children, { opacity: .14 }, { opacity: 1, stagger: .5, ease: "none", scrollTrigger: { trigger: p, start: "top 82%", end: "bottom 52%", scrub: .4 } });
+  // Introduction: the window opens, then the room goes dark for the surgeons
+  gsap.fromTo(".belief-in", { "--open": 0 }, { "--open": 1, ease: "none", scrollTrigger: { trigger: ".belief", start: "top 45%", end: "bottom 135%", scrub: .5 } });
   gsap.fromTo(".belief", { opacity: 1 }, { opacity: 0, ease: "none", immediateRender: false, scrollTrigger: { trigger: section, start: "top 82%", end: "top 30%", scrub: true } });
 
   gsap.set([items, shots, stars, ".lights", ".intro", ".picker", bookBtn], { opacity: 0 });
   ScrollTrigger.create({ trigger: section, start: "top 40%", onEnter: wake });
 
   // Everything after the surgeons stays calm: one soft rise per block
-  $$(".wrap > h2, .wrap > .lead, .card, .split > *, .belief-pic, .journey-pic, .journey li, .foot .wrap").forEach(el => {
+  $$(".wrap > h2, .wrap > .lead, .card, .split > *, .journey-pic, .journey li, .foot .wrap").forEach(el => {
     gsap.from(el, { opacity: 0, y: 22, duration: 1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 90%", once: true } });
   });
   gsap.fromTo(".journey ol", { "--done": 0 }, { "--done": 1, ease: "none", scrollTrigger: { trigger: ".journey ol", start: "top 78%", end: "bottom 55%", scrub: .5 } });

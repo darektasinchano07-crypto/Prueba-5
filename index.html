@@ -57,8 +57,16 @@ for (const type of ["error", "load"]) document.addEventListener(type, e => { if 
 
   <section class="belief" id="philosophy" aria-label="Our philosophy">
     <div class="belief-in">
-    <p>Good surgery is quiet. It begins with listening, moves with restraint, and leaves you looking like yourself. At Maison Noor, one surgeon stays with you from the first conversation to the final check.</p>
-    <span class="ph belief-pic" data-file="doctor-hands.jpg"><img src="images/doctor-hands.jpg" width="1000" height="1250" loading="lazy" alt="A surgeon's hands marking a patient's eyelid with a pen"></span>
+      <div class="ph belief-pic" data-file="doctor-hands.jpg" data-file-tall="doctor-hands-mobile.jpg">
+        <picture>
+          <source media="(max-aspect-ratio: 4/5)" srcset="images/doctor-hands-mobile.jpg" width="1080" height="1920">
+          <img src="images/doctor-hands.jpg" width="2400" height="1350" loading="lazy" alt="A surgeon's hands marking a patient's eyelid with a pen">
+        </picture>
+      </div>
+      <div class="belief-copy">
+        <h2>Good surgery is quiet.</h2>
+        <p>One surgeon, from first conversation to final check.</p>
+      </div>
     </div>
   </section>
 
