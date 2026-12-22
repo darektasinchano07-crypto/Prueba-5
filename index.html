@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Maison Noor</title>
+<meta name="claude:search" content="Concept landing page for Maison Noor, a fictional aesthetic surgery clinic in Dubai, by Kairo Labs. Warm black with ivory and champagne. Four studio-lit surgeon portraits open the page, then a character-select style section lets you switch surgeon by click, arrow keys or swipe and read each sample profile.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Maison Noor, a fictional aesthetic surgery clinic in Dubai. Concept project by Kairo Labs.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#12100E">
+<link rel="preload" href="fonts/gilda-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<a class="skip" href="#surgeons">Skip to surgeons</a>
+
+<header class="top">
+  <a class="brand" href="#home">Maison Noor</a>
+  <nav aria-label="Main">
+    <a href="#surgeons">Surgeons</a>
+    <a class="top-book" href="#book" data-book>Book a consultation</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="home" aria-labelledby="hero-title">
+    <div class="hero-light" aria-hidden="true"><i class="glow"></i></div>
+    <div class="hero-copy">
+      <h1 id="hero-title">The surgeon comes&nbsp;first.</h1>
+      <p>Four specialists in face, nose, body and skin, in one private Dubai clinic.</p>
+      <a class="btn" id="hero-book" href="#book" data-book>Book a consultation</a>
+    </div>
+    <!-- Filled from js/surgeons.js -->
+    <div class="lineup" aria-hidden="true"></div>
+  </section>
+
+  <section class="surgeons" id="surgeons" aria-labelledby="surgeons-title">
+    <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="stage">
+      <div class="intro">
+        <h2 id="surgeons-title">Choose your surgeon</h2>
+        <p class="sample">Fictional surgeons. All profiles and figures are samples.</p>
+      </div>
+
+      <div class="portraits">
+        <img class="on" src="images/surgeon-1-face-amina-rahvel.webp" width="800" height="1000" alt="Placeholder studio portrait of Dr. Amina Rahvel" draggable="false">
+      </div>
+
+      <div class="picker">
+        <button class="step" type="button" data-step="-1" aria-label="Previous surgeon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
+        <div class="thumbs" role="tablist" aria-label="Surgeons"></div>
+        <button class="step" type="button" data-step="1" aria-label="Next surgeon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button>
+      </div>
+
+      <div class="panel" id="surgeon-panel" role="tabpanel" aria-labelledby="tab-0">
+        <div class="who">
+          <h3 data-item data-f="name">Dr. Amina Rahvel</h3>
+          <blockquote data-item data-f="philosophy">If people notice the surgery, I have done too much of it.</blockquote>
+          <div class="rating" data-item>
+            <span class="stars" role="img" aria-label="Sample rating: 5 out of 5 stars"></span>
+            <span aria-hidden="true">Sample rating</span>
+          </div>
+        </div>
+        <div class="facts">
+          <dl>
+            <div data-item><dt>Specialty</dt><dd data-f="specialty">Facelift, neck and eyelid surgery</dd></div>
+            <div data-item><dt>Experience</dt><dd data-f="experience">18 years</dd></div>
+            <div data-item><dt>Training</dt><dd data-f="training">Plastic surgery residency in Beirut, facial fellowship in Paris</dd></div>
+            <div data-item><dt>Languages</dt><dd data-f="languages">English, Arabic, French</dd></div>
+            <div data-item><dt>Procedures performed</dt><dd data-f="procedures">2,400</dd></div>
+          </dl>
+          <a class="btn" id="surgeon-book" href="#book">Book with Dr. Amina Rahvel</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Review stub. The full demo form (section 7) replaces this block. -->
+<footer class="book" id="book" tabindex="-1" aria-labelledby="book-title">
+  <h2 id="book-title">Your consultation</h2>
+  <p class="chosen" aria-live="polite">Preferred surgeon: <strong id="chosen">no preference yet</strong></p>
+  <p>The demonstration form comes in the next stage of this concept. It will not send any data.</p>
+  <p class="legal">Concept project by Kairo Labs. Not a real clinic.</p>
+</footer>
+
+<div class="bar"><a class="btn" href="#book" data-book>Book a consultation</a></div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="js/surgeons.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
