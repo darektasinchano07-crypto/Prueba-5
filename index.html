@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <title>Maison Noor</title>
-<meta name="claude:search" content="Concept landing page for Maison Noor, a fictional aesthetic surgery clinic in Dubai, by Kairo Labs. Warm black with ivory and champagne. Four studio-lit surgeon portraits open the page, then a character-select style section lets you switch surgeon by click, arrow keys or swipe and read each sample profile.">
+<meta name="claude:search" content="Concept one-page site for Maison Noor, a fictional aesthetic surgery clinic in Dubai, by Kairo Labs. Warm black with ivory and champagne. Opens on slowly lit dunes, then a character-select style surgeon picker with sample profiles, treatments, a before and after slider, the patient journey, safety questions and a demonstration booking form that sends nothing.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Maison Noor, a fictional aesthetic surgery clinic in Dubai. Concept project by Kairo Labs.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#12100E">
 <link rel="preload" href="fonts/gilda-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="images/hero-light-1.webp" as="image" fetchpriority="high">
 <link rel="stylesheet" href="css/style.css">
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -17,22 +18,33 @@
 
 <header class="top">
   <a class="brand" href="#home">Maison Noor</a>
-  <nav aria-label="Main">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Main">
     <a href="#surgeons">Surgeons</a>
-    <a class="top-book" href="#book" data-book>Book a consultation</a>
+    <a href="#treatments">Treatments</a>
+    <a href="#results">Results</a>
+    <a href="#faq">FAQ</a>
+    <a class="top-book" href="#book">Book a consultation</a>
   </nav>
 </header>
 
 <main>
   <section class="hero" id="home" aria-labelledby="hero-title">
-    <div class="hero-light" aria-hidden="true"><i class="glow"></i></div>
-    <div class="hero-copy">
-      <h1 id="hero-title">The surgeon comes&nbsp;first.</h1>
-      <p>Four specialists in face, nose, body and skin, in one private Dubai clinic.</p>
-      <a class="btn" id="hero-book" href="#book" data-book>Book a consultation</a>
+    <div class="hero-bg" aria-hidden="true">
+      <img src="images/hero-light-1.webp" width="1440" height="900" alt="" fetchpriority="high">
     </div>
-    <!-- Filled from js/surgeons.js -->
-    <div class="lineup" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <h1 id="hero-title">The art of precision.</h1>
+      <p>Aesthetic surgery in Dubai, led by four specialists.</p>
+      <div class="hero-actions" id="hero-book">
+        <a class="btn" href="#book">Book a consultation</a>
+        <a class="btn ghost" href="#surgeons">Meet the surgeons</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="belief" id="philosophy" aria-label="Our philosophy">
+    <p>Good surgery is quiet. It begins with listening, moves with restraint, and leaves you looking like yourself. At Maison Noor, one surgeon stays with you from the first conversation to the final check.</p>
   </section>
 
   <section class="surgeons" id="surgeons" aria-labelledby="surgeons-title">
@@ -44,7 +56,7 @@
       </div>
 
       <div class="portraits">
-        <img class="on" src="images/surgeon-1-face-amina-rahvel.webp" width="800" height="1000" alt="Placeholder studio portrait of Dr. Amina Rahvel" draggable="false">
+        <img class="on" src="images/surgeon-1-face-amina-rahvel.webp" width="800" height="1000" loading="lazy" alt="Placeholder studio portrait of Dr. Amina Rahvel" draggable="false">
       </div>
 
       <div class="picker">
@@ -75,17 +87,168 @@
       </div>
     </div>
   </section>
+
+  <section class="treatments" id="treatments" aria-labelledby="treatments-title">
+    <div class="wrap">
+      <h2 id="treatments-title">Treatments</h2>
+      <p class="lead">Four fields, each led by one surgeon.</p>
+      <div class="cards">
+      <a class="card" href="#surgeons" data-pick="0">
+        <span class="card-pic"><img src="images/treatment-face.webp" width="640" height="800" loading="lazy" alt=""></span>
+        <span class="card-text">
+          <strong>Face</strong>
+          <span>Facelift, neck lift, eyelid surgery</span>
+          <em>Meet Dr. Amina Rahvel</em>
+        </span>
+      </a>
+      <a class="card" href="#surgeons" data-pick="1">
+        <span class="card-pic"><img src="images/treatment-nose.webp" width="640" height="800" loading="lazy" alt=""></span>
+        <span class="card-text">
+          <strong>Nose</strong>
+          <span>Primary, revision and functional rhinoplasty</span>
+          <em>Meet Dr. Idris Morvane</em>
+        </span>
+      </a>
+      <a class="card" href="#surgeons" data-pick="2">
+        <span class="card-pic"><img src="images/treatment-body.webp" width="640" height="800" loading="lazy" alt=""></span>
+        <span class="card-text">
+          <strong>Body</strong>
+          <span>Body contouring, abdominoplasty, liposuction</span>
+          <em>Meet Dr. Tomas Lindqvar</em>
+        </span>
+      </a>
+      <a class="card" href="#surgeons" data-pick="3">
+        <span class="card-pic"><img src="images/treatment-skin.webp" width="640" height="800" loading="lazy" alt=""></span>
+        <span class="card-text">
+          <strong>Skin</strong>
+          <span>Scar revision, laser, skin surgery</span>
+          <em>Meet Dr. Noura Al Seren</em>
+        </span>
+      </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="results" id="results" aria-labelledby="results-title">
+    <div class="wrap split">
+      <div>
+        <h2 id="results-title">Results</h2>
+        <p class="lead">Drag to compare. The best changes are the ones only you can name.</p>
+        <div class="cases" role="group" aria-label="Choose a sample">
+          <button type="button" aria-pressed="true" data-case="nose">Nose</button>
+          <button type="button" aria-pressed="false" data-case="jawline">Jawline</button>
+          <button type="button" aria-pressed="false" data-case="skin">Skin</button>
+        </div>
+      </div>
+      <figure>
+        <div class="compare">
+          <img class="after" src="images/result-nose-after.webp" width="960" height="800" loading="lazy" alt="Sample illustration of a nose, after">
+          <img class="before" src="images/result-nose-before.webp" width="960" height="800" loading="lazy" alt="Sample illustration of a nose, before">
+          <span class="tag" aria-hidden="true">Before</span><span class="tag right" aria-hidden="true">After</span>
+          <i class="handle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6 3 12l6 6M15 6l6 6-6 6"/></svg></i>
+          <input type="range" id="compare" min="0" max="100" value="50" step="1" aria-label="Compare before and after" aria-valuetext="50% before">
+        </div>
+        <figcaption>Sample images. 3D illustrations, not real patients or results.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="journey" id="journey" aria-labelledby="journey-title">
+    <div class="wrap">
+      <h2 id="journey-title">Your journey</h2>
+      <ol>
+      <li><h3>Consultation</h3><p>You meet your surgeon, not a salesperson. We listen, examine and answer.</p></li>
+      <li><h3>Plan</h3><p>You receive a written plan with options, risks, recovery and cost. Take it home.</p></li>
+      <li><h3>Procedure</h3><p>Your surgeon operates, with an anaesthetist beside you from start to finish.</p></li>
+      <li><h3>Aftercare</h3><p>Your surgeon sees you through recovery, with planned checks over the first year.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="faq" id="faq" aria-labelledby="faq-title">
+    <div class="wrap split">
+      <div>
+        <h2 id="faq-title">Safety &amp; FAQ</h2>
+        <p class="lead">You should know the risks as well as you know the benefits.</p>
+        <p class="sample">General information for a concept site. It is not medical advice.</p>
+      </div>
+      <div class="questions">
+      <details>
+        <summary>How long is recovery?</summary>
+        <div class="answer"><p>It depends on the procedure and on you. As a general guide, many people return to desk work one to two weeks after eyelid or nose surgery, two to three weeks after a facelift, and two to four weeks after an abdominoplasty. Exercise takes longer. Swelling can take months to settle, and a nose can take a year.</p></div>
+      </details>
+      <details>
+        <summary>What are the risks?</summary>
+        <div class="answer"><p>All surgery carries risk. The main ones are bleeding, infection, blood clots, poor scarring, changes in sensation and reactions to anaesthesia. Results can also be uneven, and some people need a second procedure. Your surgeon should explain the risks that apply to you before you decide.</p></div>
+      </details>
+      <details>
+        <summary>What type of anaesthesia is used?</summary>
+        <div class="answer"><p>Small procedures may need only local anaesthetic, sometimes with sedation. Longer operations usually need general anaesthesia. An anaesthetist reviews your health beforehand and stays with you throughout.</p></div>
+      </details>
+      <details>
+        <summary>How much does it cost?</summary>
+        <div class="answer"><p>Your written plan sets out one full price: surgeon, anaesthesia, theatre and follow-up. The figures below are sample prices for this concept.</p><dl class="prices"><div><dt>Eyelid surgery</dt><dd>from AED 18,000</dd></div><div><dt>Rhinoplasty</dt><dd>from AED 38,000</dd></div><div><dt>Abdominoplasty</dt><dd>from AED 42,000</dd></div><div><dt>Laser session</dt><dd>from AED 2,500</dd></div></dl></div>
+      </details>
+      <details>
+        <summary>Who should wait, or not have surgery?</summary>
+        <div class="answer"><p>Surgery may not be right if you are pregnant, smoke and cannot stop, have an uncontrolled health condition, or feel pressured by someone else. A careful surgeon will sometimes say no.</p></div>
+      </details>
+      <details>
+        <summary>Can I change my mind?</summary>
+        <div class="answer"><p>Yes, at any point before the procedure. Time to think is part of the plan.</p></div>
+      </details>
+      <details>
+        <summary>When should I call for help after surgery?</summary>
+        <div class="answer"><p>Contact your surgical team straight away for fever, spreading redness, sudden swelling or pain that keeps getting worse. For chest pain, trouble breathing or heavy bleeding, call emergency services.</p></div>
+      </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="book" id="book" aria-labelledby="book-title">
+    <div class="wrap split">
+      <div>
+        <h2 id="book-title">Book a consultation</h2>
+        <p class="lead">Tell us who you would like to meet.</p>
+        <p class="sample">This is a demonstration form. Nothing you type is sent or stored.</p>
+        <div class="chosen" hidden><img src="images/surgeon-1-face-amina-rahvel.webp" width="800" height="1000" loading="lazy" alt=""><p><strong></strong><span></span></p></div>
+      </div>
+      <div class="form-side">
+        <form id="booking" novalidate>
+          <fieldset>
+            <legend>Your surgeon</legend>
+            <div class="options">
+              <label class="option any"><input type="radio" name="surgeon" value="" checked><span>No preference</span></label>
+              <!-- Surgeons are added from js/surgeons.js -->
+            </div>
+          </fieldset>
+          <div class="field"><label for="f-name">Full name</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><p class="error" id="e-name"></p></div>
+          <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><p class="error" id="e-email"></p></div>
+          <div class="field"><label for="f-phone">Phone <small>(optional)</small></label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+          <div class="field"><label for="f-note">What would you like to discuss? <small>(optional)</small></label><textarea id="f-note" name="note" rows="3"></textarea></div>
+          <button class="btn" type="submit">Request consultation</button>
+        </form>
+        <div class="done" tabindex="-1" hidden>
+          <h3>Thank you<span id="done-name"></span>.</h3>
+          <p id="done-text"></p>
+          <p>This was a demonstration. No request was sent and nothing was saved.</p>
+          <button class="btn ghost" type="button" id="again">Start again</button>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
-<!-- Review stub. The full demo form (section 7) replaces this block. -->
-<footer class="book" id="book" tabindex="-1" aria-labelledby="book-title">
-  <h2 id="book-title">Your consultation</h2>
-  <p class="chosen" aria-live="polite">Preferred surgeon: <strong id="chosen">no preference yet</strong></p>
-  <p>The demonstration form comes in the next stage of this concept. It will not send any data.</p>
-  <p class="legal">Concept project by Kairo Labs. Not a real clinic.</p>
+<footer class="foot">
+  <div class="wrap">
+    <a class="brand" href="#home">Maison Noor</a>
+    <nav aria-label="Footer"><a href="#surgeons">Surgeons</a><a href="#treatments">Treatments</a><a href="#results">Results</a><a href="#journey">Your journey</a><a href="#faq">FAQ</a></nav>
+    <p>Concept project by Kairo Labs. Not a real clinic.</p>
+    <p class="sample">All surgeons, figures, ratings, prices and images are samples.</p>
+  </div>
 </footer>
 
-<div class="bar"><a class="btn" href="#book" data-book>Book a consultation</a></div>
+<div class="bar"><a class="btn" href="#book">Book a consultation</a></div>
 
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>

@@ -4,25 +4,14 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const hasGsap = typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined";
 const still = !hasGsap || matchMedia("(prefers-reduced-motion: reduce)").matches;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-const ramp = (p, a, b) => { const t = clamp((p - a) / (b - a)); return t * t * (3 - 2 * t); };
 const count = SURGEONS.length;
 
 /* ---------- Build from data ---------- */
-const lineup = $(".lineup"), portraits = $(".portraits"), thumbs = $(".thumbs"), section = $(".surgeons");
+const portraits = $(".portraits"), thumbs = $(".thumbs"), section = $(".surgeons");
 SURGEONS.forEach((s, i) => {
-  const fig = document.createElement("div");
-  fig.className = "fig";
-  fig.style.setProperty("--i", i);
-  for (const layer of ["dark", "lit"]) {
-    const img = new Image(800, 1000);
-    img.className = layer; img.alt = ""; img.src = s.image;
-    fig.append(img);
-  }
-  lineup.append(fig);
-
   if (i) {
     const img = new Image(800, 1000);
-    img.alt = `Placeholder studio portrait of ${s.name}`; img.src = s.image; img.draggable = false;
+    img.alt = `Placeholder studio portrait of ${s.name}`; img.loading = "lazy"; img.src = s.image; img.draggable = false;
     img.setAttribute("aria-hidden", "true");
     portraits.append(img);
   }
@@ -33,7 +22,7 @@ SURGEONS.forEach((s, i) => {
   tab.setAttribute("aria-controls", "surgeon-panel");
   tab.setAttribute("aria-label", `${s.name}, ${s.area}`);
   const crop = document.createElement("span"), pic = new Image(800, 1000);
-  pic.alt = ""; pic.src = s.image; pic.draggable = false; pic.style.height = "auto";
+  pic.alt = ""; pic.loading = "lazy"; pic.src = s.image; pic.draggable = false; pic.style.height = "auto";
   crop.append(pic);
   tab.append(crop, s.area);
   tab.addEventListener("click", () => select(i));
@@ -42,11 +31,11 @@ SURGEONS.forEach((s, i) => {
 const star = "M12 2.6l2.75 6.05 6.6.7-4.93 4.45 1.38 6.5L12 16.98 6.2 20.3l1.38-6.5L2.65 9.35l6.6-.7z";
 $(".stars").innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${star}"/><path class="f" d="${star}"/></svg>`.repeat(5);
 
-const figs = $$(".fig"), lit = $$(".fig .lit"), shots = $$("img", portraits), tabs = $$("[role=tab]"), lights = $$(".lights i");
+const shots = $$("img", portraits), tabs = $$("[role=tab]"), lights = $$(".lights i");
 const items = $$("[data-item]"), fields = $$("[data-f]"), stars = $$(".stars .f"), bookBtn = $("#surgeon-book");
 
 /* ---------- Choose your surgeon ---------- */
-let cur = 0, tl;
+let cur = 0, tl, asleep = !still; // asleep until the section is reached
 
 function paint() {
   const s = SURGEONS[cur];
@@ -58,14 +47,14 @@ function paint() {
   shots.forEach((m, i) => { m.classList.toggle("on", i === cur); m.toggleAttribute("aria-hidden", i !== cur); if (i !== cur) m.setAttribute("aria-hidden", "true"); });
 }
 
-function reveal() {
+function reveal(delay = 0) {
   tl?.kill();
   if (still) return;
   gsap.set(items, { opacity: 0, y: 10 });
   gsap.set(stars, { opacity: 0, scale: .4, transformOrigin: "50% 50%" });
   tl = gsap.timeline({ defaults: { ease: "power3.out" } })
-    .to(items, { opacity: 1, y: 0, duration: .6, stagger: .09 }, .12)
-    .to(stars, { opacity: 1, scale: 1, duration: .45, stagger: .13 }, .5);
+    .to(items, { opacity: 1, y: 0, duration: .6, stagger: .09 }, delay + .12)
+    .to(stars, { opacity: 1, scale: 1, duration: .45, stagger: .13 }, delay + .5);
 }
 
 function select(next, dir) {
@@ -73,8 +62,8 @@ function select(next, dir) {
   if (next === cur) return;
   dir ??= next > cur ? 1 : -1;
   cur = next;
-  land();
   paint();
+  if (asleep) return;
   reveal();
   if (!still) {
     // Starts from whatever is on screen, so quick changes never jump.
@@ -131,96 +120,176 @@ document.addEventListener("keydown", e => {
   portraits.addEventListener("pointercancel", end);
 }
 
-/* ---------- Booking ---------- */
-const chosen = $("#chosen");
-function prefer(id) {
-  const s = SURGEONS.find(x => x.id === id);
-  if (!s) return;
-  chosen.textContent = s.name;
-  document.body.dataset.surgeon = id; // the form in section 7 reads this
-}
-bookBtn.addEventListener("click", () => prefer(SURGEONS[cur].id));
-
-const bar = $(".bar");
-new IntersectionObserver(([e]) => bar.classList.toggle("off", e.isIntersecting)).observe($("#hero-book"));
-
-/* ---------- Hero light and the walk from line-up to stage ---------- */
-let landed = true, forced = false, p = 0, paths = [];
-const glow = $(".glow"), intro = $(".intro"), sweep = { c: .5 };
-
-function land() { // a choice made mid-scroll puts the portrait on stage at once
-  if (still || p >= 1) return;
-  forced = true;
-  drawScroll();
+/* The stage lights come up and the first surgeon steps in */
+function wake() {
+  if (!asleep) return;
+  asleep = false;
+  gsap.to(".lights", { opacity: 1, duration: 2, ease: "power1.inOut" });
+  gsap.fromTo(shots[cur], { opacity: 0, x: 0, scale: .965 }, { opacity: 1, scale: 1, duration: 1.7, ease: "power2.out", delay: .25 });
+  gsap.to(".intro", { opacity: 1, duration: .9 });
+  gsap.to([".picker", bookBtn], { opacity: 1, duration: .9, delay: .9 });
+  reveal(.8);
 }
 
-function drawLight() {
-  const w = innerWidth;
-  glow.style.transform = `translateX(${sweep.c * w}px)`;
-  figs.forEach((f, i) => {
-    const d = (paths[i]?.mid ?? .5) - sweep.c;
-    const near = Math.exp(-d * d / .035);
-    lit[i].style.opacity = i === cur ? Math.max(near, ramp(p, .05, .6)) : near;
+/* ---------- Treatments ---------- */
+$$("[data-pick]").forEach(a => a.addEventListener("click", () => select(+a.dataset.pick)));
+
+/* ---------- Before and after ---------- */
+{
+  const box = $(".compare"), range = $("#compare"), before = $(".compare .before"), after = $(".compare .after");
+  const set = v => {
+    box.style.setProperty("--pos", `${v}%`);
+    range.setAttribute("aria-valuetext", `${Math.round(v)}% before`);
+  };
+  range.addEventListener("input", () => { if (!still) gsap.killTweensOf(range); set(+range.value); });
+  $$("[data-case]").forEach(b => b.addEventListener("click", () => {
+    const name = b.dataset.case;
+    $$("[data-case]").forEach(x => x.setAttribute("aria-pressed", x === b));
+    const swap = () => {
+      for (const [img, side] of [[before, "before"], [after, "after"]]) {
+        img.src = `images/result-${name}-${side}.webp`;
+        img.alt = `Sample illustration of ${name === "skin" ? "skin" : `a ${name}`}, ${side}`;
+      }
+      range.value = 50; set(50);
+    };
+    if (still) return swap();
+    gsap.killTweensOf([before, after]);
+    gsap.to([before, after], { opacity: 0, duration: .25, onComplete: () => {
+      swap();
+      Promise.all([before, after].map(i => i.decode().catch(() => {}))).then(() => gsap.to([before, after], { opacity: 1, duration: .5, overwrite: true }));
+    } });
+  }));
+  if (!still) ScrollTrigger.create({ trigger: box, start: "top 60%", once: true, onEnter: () => {
+    const o = { v: 50 }; // one slow pass shows the change and that it moves
+    gsap.timeline({ onUpdate: () => { if (document.activeElement !== range) { range.value = o.v; set(o.v); } } })
+      .to(o, { v: 4, duration: 1.5, ease: "power2.inOut" }, .3).to(o, { v: 50, duration: 1.6, ease: "power2.inOut" }, "+=.5");
+  } });
+}
+
+/* ---------- Booking (demonstration only: nothing is sent or stored) ---------- */
+{
+  const form = $("#booking"), done = $(".done"), chosen = $(".chosen");
+  SURGEONS.forEach(s => {
+    const label = document.createElement("label"), radio = document.createElement("input"), crop = document.createElement("i"), pic = new Image(800, 1000), text = document.createElement("span"), area = document.createElement("small");
+    label.className = "option";
+    radio.type = "radio"; radio.name = "surgeon"; radio.value = s.id;
+    pic.alt = ""; pic.loading = "lazy"; pic.src = s.image;
+    crop.append(pic); area.textContent = s.area; text.append(s.name, area);
+    label.append(radio, crop, text);
+    $(".options").append(label);
   });
-}
-
-function measure() {
-  figs.forEach(f => { f.style.transform = ""; });
-  const to = portraits.getBoundingClientRect();
-  paths = figs.map(f => {
-    const r = f.getBoundingClientRect();
-    return { x: to.left - r.left, y: to.top - r.top, s: to.width / r.width, mid: (r.left + r.width / 2) / innerWidth };
+  const current = () => SURGEONS.find(s => s.id === form.elements.surgeon.value);
+  const show = () => {
+    const s = current();
+    chosen.hidden = !s;
+    if (!s) return;
+    $("img", chosen).src = s.image;
+    $("strong", chosen).textContent = s.name;
+    $("span", chosen).textContent = s.specialty;
+  };
+  form.addEventListener("change", show);
+  bookBtn.addEventListener("click", () => {
+    if (form.hidden) restart();
+    form.elements.surgeon.value = SURGEONS[cur].id;
+    show();
   });
-}
 
-function drawScroll() {
-  if (p <= .02) forced = false;
-  landed = forced || p >= 1;
-  section.classList.toggle("waiting", !landed);
-  const e = ramp(p, 0, 1), gone = ramp(p, .04, .5);
-  figs.forEach((f, i) => {
-    const t = paths[i];
-    if (i === cur) {
-      f.style.transform = `translate(${t.x * e}px,${t.y * p}px) scale(${1 + (t.s - 1) * e})`;
-      f.style.opacity = 1;
-      f.style.zIndex = p > .45 ? 9 : "";
-      f.style.visibility = landed ? "hidden" : "";
-    } else {
-      f.style.transform = `translate(${(i - 1.5) * 9 * gone}vw,0)`;
-      f.style.opacity = 1 - gone;
-      f.style.zIndex = "";
-      f.style.visibility = gone === 1 ? "hidden" : "";
-    }
+  const name = $("#f-name"), email = $("#f-email");
+  const check = el => {
+    const v = el.value.trim();
+    const msg = el === name ? (v ? "" : "Please enter your name.")
+      : !v ? "Please enter your email." : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? "" : "This email looks incomplete, for example name@example.com.";
+    $(`#e-${el.name}`).textContent = msg;
+    el.setAttribute("aria-invalid", !!msg);
+    return !msg;
+  };
+  [name, email].forEach(el => el.addEventListener("input", () => { if (el.getAttribute("aria-invalid") === "true") check(el); }));
+
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const bad = [name, email].filter(el => !check(el));
+    if (bad.length) return bad[0].focus();
+    const s = current();
+    $("#done-name").textContent = `, ${name.value.trim()}`;
+    $("#done-text").textContent = `In a real clinic, we would now arrange your consultation with ${s ? s.name : "the surgeon best suited to you"}.`;
+    form.hidden = true; done.hidden = false;
+    if (!still) { ScrollTrigger.refresh(); gsap.from(done.children, { opacity: 0, y: 14, duration: .7, stagger: .1, ease: "power3.out" }); }
+    done.focus({ preventScroll: true });
+    done.scrollIntoView({ block: "center" });
   });
-  intro.style.opacity = landed ? 1 : ramp(p, .8, 1);
-  drawLight();
+  function restart() {
+    form.reset(); show();
+    [name, email].forEach(el => { el.removeAttribute("aria-invalid"); $(`#e-${el.name}`).textContent = ""; });
+    done.hidden = true; form.hidden = false;
+    if (!still) ScrollTrigger.refresh();
+  }
+  $("#again").addEventListener("click", () => { restart(); name.focus(); });
 }
 
+/* ---------- Header, menu and mobile booking bar ---------- */
+{
+  const top = $(".top"), btn = $(".menu-btn");
+  const toggle = open => { top.classList.toggle("open", open); btn.setAttribute("aria-expanded", open); btn.textContent = open ? "Close" : "Menu"; };
+  btn.addEventListener("click", () => toggle(!top.classList.contains("open")));
+  $$("nav a", top).forEach(a => a.addEventListener("click", () => toggle(false)));
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && top.classList.contains("open")) { toggle(false); btn.focus(); } });
+  document.addEventListener("pointerdown", e => { if (!top.contains(e.target)) toggle(false); });
+
+  const solid = () => top.classList.toggle("solid", scrollY > 40);
+  addEventListener("scroll", solid, { passive: true }); solid();
+
+  const links = $$(".top nav a:not(.top-book)");
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    const a = links.find(l => l.hash === `#${e.target.id}`);
+    if (a) e.isIntersecting ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
+  }), { rootMargin: "-45% 0px -54%" });
+  $$("main > section").forEach(s => spy.observe(s));
+
+  // Hidden only while the hero buttons or the booking form itself are on screen
+  const seen = new Set(), bar = $(".bar");
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => seen[e.isIntersecting ? "add" : "delete"](e.target));
+    bar.classList.toggle("off", seen.size > 0);
+  });
+  io.observe($("#hero-book")); io.observe($(".form-side"));
+}
+
+/* ---------- Scroll and light ---------- */
 paint();
-if (still) {
-  lit.forEach(l => { l.style.opacity = .9; });
-} else {
+if (!still) {
   gsap.registerPlugin(ScrollTrigger);
-  gsap.set(items, { opacity: 0 });
-  gsap.set(stars, { opacity: 0 });
-  measure();
 
-  sweep.c = -.1;
-  const light = gsap.timeline({ onUpdate: drawLight })
-    .to(sweep, { c: .62, duration: 5, ease: "power2.out" })
-    .to(sweep, { c: .12, duration: 9, ease: "sine.inOut", repeat: -1, yoyo: true });
-
-  ScrollTrigger.create({
-    trigger: ".hero", start: "top top", endTrigger: section, end: "top top",
-    onRefreshInit: measure,
-    onRefresh: s => { p = s.progress; drawScroll(); },
-    onUpdate: s => { p = s.progress; drawScroll(); }
+  // Hero: four renders of the same dunes, each with the light a little further on
+  const bg = $(".hero-bg"), light = { f: 0 };
+  const frames = [$("img", bg), ...[2, 3, 4].map(n => {
+    const img = new Image(1440, 900); img.alt = ""; img.src = `images/hero-light-${n}.webp`;
+    bg.append(img); return img;
+  })];
+  const drift = gsap.to(light, { f: 3, duration: 26, ease: "sine.inOut", repeat: -1, yoyo: true, paused: true, onUpdate: () => {
+    frames.forEach((m, k) => { if (k) m.style.opacity = clamp(light.f - k + 1); });
+  } });
+  Promise.all(frames.map(i => i.decode().catch(() => {}))).then(() => {
+    ScrollTrigger.create({ trigger: ".hero", start: "top bottom", end: "bottom top", onToggle: s => drift.paused(!s.isActive), onRefresh: s => drift.paused(!s.isActive) });
   });
-  // Stop the light when the hero is off screen
-  ScrollTrigger.create({ trigger: ".hero", start: "top bottom", end: "bottom top", onToggle: s => light.paused(!s.isActive) });
-  ScrollTrigger.create({ trigger: ".panel .who", start: "top 92%", once: true, onEnter: () => { if (!tl) reveal(); } });
+  gsap.from(".hero-copy > *", { y: 22, opacity: 0, duration: 1.3, stagger: .14, ease: "power3.out" });
+  gsap.to(bg, { yPercent: 10, opacity: .15, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
 
-  gsap.from(".hero-copy > *", { y: 18, opacity: 0, duration: 1.1, stagger: .12, ease: "power3.out" });
+  // Introduction: the words light up, then the room goes dark for the surgeons
+  const p = $(".belief p");
+  p.innerHTML = p.textContent.trim().split(/\s+/).map(w => `<span>${w}</span>`).join(" ");
+  gsap.fromTo(p.children, { opacity: .14 }, { opacity: 1, stagger: .5, ease: "none", scrollTrigger: { trigger: p, start: "top 82%", end: "bottom 52%", scrub: .4 } });
+  gsap.fromTo(".belief", { opacity: 1 }, { opacity: 0, ease: "none", immediateRender: false, scrollTrigger: { trigger: section, start: "top 82%", end: "top 30%", scrub: true } });
+
+  gsap.set([items, shots, stars, ".lights", ".intro", ".picker", bookBtn], { opacity: 0 });
+  ScrollTrigger.create({ trigger: section, start: "top 40%", onEnter: wake });
+
+  // Everything after the surgeons stays calm: one soft rise per block
+  $$(".wrap > h2, .wrap > .lead, .card, .split > *, .journey li, .foot .wrap").forEach(el => {
+    gsap.from(el, { opacity: 0, y: 22, duration: 1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 90%", once: true } });
+  });
+  gsap.fromTo(".journey ol", { "--done": 0 }, { "--done": 1, ease: "none", scrollTrigger: { trigger: ".journey ol", start: "top 78%", end: "bottom 55%", scrub: .5 } });
+
+  $$("details").forEach(d => d.addEventListener("toggle", () => setTimeout(() => ScrollTrigger.refresh(), 450)));
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
 }
 }
